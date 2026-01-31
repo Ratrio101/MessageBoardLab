@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MessageBoardLab.Views.AdminPage"
+             Title="Администрирование сообщений">
+
+    <Grid RowSpacing="10" Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Form for adding/editing messages -->
+        <Frame Grid.Row="0" 
+               Padding="15" 
+               CornerRadius="10" 
+               BackgroundColor="White"
+               BorderColor="LightGray">
+            <StackLayout Spacing="10">
+                <Label Text="Добавить/Редактировать сообщение"
+                       FontSize="18"
+                       FontAttributes="Bold"/>
+
+                <Entry x:Name="TitleEntry" 
+                       Placeholder="Заголовок сообщения"/>
+
+                <Entry x:Name="ContentEntry" 
+                       Placeholder="Текст сообщения"/>
+
+                <Entry x:Name="KeywordsEntry" 
+                       Placeholder="Ключевые слова (через запятую)"/>
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Column="0" 
+                           Text="Опубликовано:" 
+                           VerticalOptions="Center"/>
+
+                    <Switch Grid.Column="1" 
+                            x:Name="PublishedSwitch"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center"/>
+                </Grid>
+
+                <Grid ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" 
+                            Text="Сохранить" 
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OnSaveClicked"/>
+
+                    <Button Grid.Column="1" 
+                            Text="Очистить" 
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnClearClicked"/>
+                </Grid>
+            </StackLayout>
+        </Frame>
+
+        <!-- Picker for selecting message to edit -->
+        <StackLayout Grid.Row="1" Spacing="5">
+            <Label Text="Выберите сообщение для редактирования:"
+                   FontSize="14"/>
+
+            <Picker x:Name="MessagePicker"
+                    Title="Выберите сообщение..."
+                    SelectedIndexChanged="OnMessageSelected"/>
+        </StackLayout>
+
+        <!-- List of messages -->
+        <ListView Grid.Row="2" 
+                  x:Name="MessagesListView"
+                  Margin="0,10,0,0"
+                  ItemSelected="OnMessageListItemSelected">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Frame Padding="10" 
+                               CornerRadius="8" 
+                               BackgroundColor="White"
+                               BorderColor="LightGray"
+                               Margin="0,5">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Title}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"/>
+
+                                <Label Grid.Row="1" Grid.Column="0"
+                                       Text="{Binding Content}"
+                                       FontSize="14"
+                                       LineBreakMode="WordWrap"/>
+
+                                <StackLayout Grid.Row="2" Grid.Column="0"
+                                             Orientation="Horizontal"
+                                             Spacing="5">
+                                    <Label Text="Ключевые слова:"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+                                    <Label Text="{Binding Keywords}"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+                                </StackLayout>
+
+                                <StackLayout Grid.Row="0" Grid.Column="1" 
+                                             Grid.RowSpan="3"
+                                             VerticalOptions="Center">
+                                    <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                           FontSize="12"
+                                           TextColor="Gray"/>
+
+                                    <Switch IsToggled="{Binding IsPublished}"
+                                            IsEnabled="False"
+                                            HorizontalOptions="End"/>
+                                </StackLayout>
+                            </Grid>
+                        </Frame>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Delete button -->
+        <Button Grid.Row="3" 
+                Text="Удалить выбранное сообщение" 
+                Style="{StaticResource DangerButton}"
+                Clicked="OnDeleteClicked"
+                Margin="0,10,0,0"/>
+    </Grid>
+</ContentPage>
