@@ -5,7 +5,7 @@
              x:Class="MessageBoardLab.Views.SearchPage"
              Title="Поиск сообщений">
 
-    <ContentPage.Resources>
+    <ContentPage.Resources> 
         <local:BoolToColorConverter x:Key="BoolToColorConverter"/>
     </ContentPage.Resources>
 

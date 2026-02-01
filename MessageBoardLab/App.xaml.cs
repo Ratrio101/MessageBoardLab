@@ -11,7 +11,11 @@ namespace MessageBoardLab
         {
             InitializeComponent();
 
-            MainPage = new NavigationPage(new MainPage());
+            MainPage = new NavigationPage(new LoginPage())
+            {
+                BarBackgroundColor = Color.FromHex("#2196F3"),
+                BarTextColor = Color.White
+            };
         }
 
         protected override void OnStart()

@@ -17,6 +17,11 @@ namespace MessageBoardLab.Views
         public SearchPage()
         {
             InitializeComponent();
+            // Добавить кнопку назад в заголовок
+            if (Navigation != null && Navigation.NavigationStack.Count > 0)
+            {
+                NavigationPage.SetHasBackButton(this, true);
+            }
             LoadSampleData();
         }
         private void LoadSampleData()

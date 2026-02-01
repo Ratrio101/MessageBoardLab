@@ -16,6 +16,11 @@ namespace MessageBoardLab.Views
         public AdminPage()
         {
             InitializeComponent();
+            // Добавить кнопку назад в заголовок
+            if (Navigation != null && Navigation.NavigationStack.Count > 0)
+            {
+                NavigationPage.SetHasBackButton(this, true);
+            }
             _messages = new ObservableCollection<Message>();
             MessagesListView.ItemsSource = _messages;
 
